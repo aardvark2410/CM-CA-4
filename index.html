@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Before & After the Quiet — AcoustiWeave Campaign</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0e1f1c;
+  --forest: #1a4a3a;
+  --teal: #1d6b5a;
+  --mint: #2dbd8f;
+  --pale: #e8f5f0;
+  --sand: #f5f0e8;
+  --amber: #f0a500;
+  --white: #ffffff;
+  --muted: #7a9e94;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--ink);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem 3rem;
+  background: rgba(14,31,28,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(45,189,143,0.15);
+}
+
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  color: var(--white);
+  letter-spacing: 0.01em;
+}
+.nav-logo span { color: var(--mint); }
+
+.nav-links { display: flex; gap: 2.2rem; list-style: none; }
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--mint); }
+
+.nav-cta {
+  background: var(--mint);
+  color: var(--ink);
+  border: none;
+  padding: 0.55rem 1.4rem;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.nav-cta:hover { background: #25a87d; transform: translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8rem 2rem 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background: 
+    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(29,107,90,0.35) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 20%, rgba(45,189,143,0.08) 0%, transparent 60%);
+}
+
+.hero-tag {
+  display: inline-block;
+  border: 1px solid rgba(45,189,143,0.4);
+  color: var(--mint);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.4rem 1.1rem;
+  margin-bottom: 2.2rem;
+  position: relative; z-index: 1;
+  animation: fadeUp 0.8s ease both;
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(3.2rem, 7vw, 6.5rem);
+  line-height: 1.05;
+  position: relative; z-index: 1;
+  animation: fadeUp 0.9s 0.1s ease both;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--mint);
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 540px;
+  line-height: 1.7;
+  margin: 1.8rem auto 0;
+  position: relative; z-index: 1;
+  animation: fadeUp 1s 0.2s ease both;
+}
+
+.hero-actions {
+  display: flex; gap: 1rem; margin-top: 2.8rem;
+  position: relative; z-index: 1;
+  animation: fadeUp 1s 0.3s ease both;
+  flex-wrap: wrap; justify-content: center;
+}
+
+.btn-primary {
+  background: var(--mint);
+  color: var(--ink);
+  border: none;
+  padding: 0.9rem 2.2rem;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-primary:hover { background: #25a87d; transform: translateY(-2px); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 0.9rem 2.2rem;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-outline:hover { border-color: var(--mint); color: var(--mint); }
+
+.hero-hashtags {
+  margin-top: 3rem;
+  display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+  position: relative; z-index: 1;
+  animation: fadeUp 1s 0.45s ease both;
+}
+.hashtag {
+  font-size: 0.8rem;
+  color: rgba(45,189,143,0.6);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+/* scroll indicator */
+.scroll-hint {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+  color: var(--muted); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+  animation: bob 2s ease-in-out infinite;
+  z-index: 1;
+}
+.scroll-hint::after {
+  content: '';
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--muted), transparent);
+}
+
+/* ── PROBLEM STRIP ── */
+.problem-strip {
+  background: var(--pale);
+  color: var(--ink);
+  padding: 4.5rem 3rem;
+  text-align: center;
+}
+.problem-strip h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  margin-bottom: 1rem;
+}
+.problem-strip p {
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 1rem;
+  color: var(--teal);
+  line-height: 1.8;
+}
+.stat-row {
+  display: flex; justify-content: center; gap: 4rem;
+  margin-top: 3.5rem; flex-wrap: wrap;
+}
+.stat {
+  text-align: center;
+}
+.stat-num {
+  font-family: var(--serif);
+  font-size: 3rem;
+  color: var(--teal);
+  line-height: 1;
+  display: block;
+}
+.stat-label {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 0.3rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  display: block;
+}
+
+/* ── BEFORE / AFTER ── */
+.ba-section {
+  padding: 7rem 3rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.section-label {
+  font-size: 0.72rem;
+  color: var(--mint);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+}
+.section-sub {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.8;
+  max-width: 520px;
+}
+
+.ba-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+
+.ba-card {
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 2.5rem;
+  position: relative;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.ba-card:hover { border-color: rgba(45,189,143,0.3); transform: translateY(-3px); }
+
+.ba-card.before { background: rgba(255,255,255,0.03); }
+.ba-card.after  { background: rgba(29,107,90,0.18); }
+
+.ba-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+.before .ba-label { background: rgba(255,100,80,0.15); color: #ff7a6a; }
+.after  .ba-label { background: rgba(45,189,143,0.15); color: var(--mint); }
+
+.ba-card h3 {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+.ba-card p { color: var(--muted); line-height: 1.8; font-size: 0.95rem; }
+
+.ba-icon {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 1.2rem;
+}
+
+/* ── CAMPAIGN PHASES ── */
+.phases-section {
+  background: var(--forest);
+  padding: 7rem 3rem;
+}
+.phases-inner { max-width: 1100px; margin: 0 auto; }
+
+.phases-header { margin-bottom: 4rem; }
+
+.phases-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+.phase-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 2.2rem 1.8rem;
+  transition: background 0.3s, border-color 0.3s;
+}
+.phase-card:hover {
+  background: rgba(45,189,143,0.08);
+  border-color: rgba(45,189,143,0.25);
+}
+.phase-num {
+  font-family: var(--serif);
+  font-size: 3rem;
+  color: rgba(45,189,143,0.25);
+  line-height: 1;
+  display: block;
+  margin-bottom: 0.8rem;
+}
+.phase-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--white);
+}
+.phase-channel {
+  font-size: 0.75rem;
+  color: var(--mint);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1.4rem;
+  display: block;
+}
+.phase-list { list-style: none; }
+.phase-list li {
+  font-size: 0.88rem;
+  color: var(--muted);
+  padding: 0.45rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  display: flex; align-items: flex-start; gap: 0.5rem;
+  line-height: 1.5;
+}
+.phase-list li::before { content: '→'; color: var(--mint); flex-shrink: 0; font-size: 0.75rem; margin-top: 0.15rem; }
+
+/* ── AR SECTION ── */
+.ar-section {
+  padding: 7rem 3rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+.ar-steps { margin-top: 2.5rem; }
+.ar-step {
+  display: flex; align-items: flex-start; gap: 1.2rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.ar-step:last-child { border-bottom: none; }
+.step-num {
+  width: 28px; height: 28px;
+  background: var(--mint);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 0.1rem;
+}
+.step-text { font-size: 0.92rem; color: var(--muted); line-height: 1.6; }
+.step-text strong { color: var(--white); font-weight: 500; }
+
+.ar-visual {
+  background: linear-gradient(135deg, rgba(29,107,90,0.4), rgba(14,31,28,0.8));
+  border: 1px solid rgba(45,189,143,0.2);
+  padding: 3.5rem 2.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.ar-visual::before {
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 150px; height: 150px;
+  background: radial-gradient(circle, rgba(45,189,143,0.15), transparent 70%);
+  border-radius: 50%;
+}
+.ar-phone-icon {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 1.5rem;
+}
+.ar-visual h3 {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  margin-bottom: 0.8rem;
+}
+.ar-visual p { color: var(--muted); font-size: 0.92rem; line-height: 1.7; }
+.ar-tag {
+  display: inline-block;
+  background: rgba(45,189,143,0.15);
+  border: 1px solid rgba(45,189,143,0.3);
+  color: var(--mint);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.9rem;
+  margin-top: 1.5rem;
+}
+
+/* ── ETHICS SECTION ── */
+.ethics-section {
+  background: var(--pale);
+  color: var(--ink);
+  padding: 6rem 3rem;
+}
+.ethics-inner { max-width: 1100px; margin: 0 auto; }
+.ethics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+  margin-top: 3rem;
+}
+.ethics-card {
+  background: var(--white);
+  padding: 2rem;
+  border-left: 3px solid var(--teal);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+}
+.ethics-card h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--teal);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.78rem;
+}
+.ethics-card p { font-size: 0.9rem; color: #444; line-height: 1.7; }
+
+/* ── SIGNUP / CAMPAIGN LINK ── */
+.cta-section {
+  padding: 8rem 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(29,107,90,0.3), transparent 70%);
+}
+.cta-section .section-label { position: relative; }
+.cta-section .section-title { position: relative; }
+.cta-section .section-sub { position: relative; margin: 1.2rem auto 0; text-align: center; }
+
+.email-form {
+  display: flex; gap: 0; margin: 2.5rem auto 0;
+  max-width: 460px; position: relative;
+}
+.email-form input {
+  flex: 1;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-right: none;
+  padding: 0.9rem 1.2rem;
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.email-form input::placeholder { color: rgba(255,255,255,0.3); }
+.email-form input:focus { border-color: rgba(45,189,143,0.5); }
+.email-form button {
+  background: var(--mint);
+  color: var(--ink);
+  border: none;
+  padding: 0.9rem 1.6rem;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.email-form button:hover { background: #25a87d; }
+
+.form-note {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.8rem;
+  position: relative;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: rgba(255,255,255,0.03);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 2.5rem 3rem;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+}
+.footer-logo {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+}
+.footer-logo span { color: var(--mint); }
+.footer-note { font-size: 0.78rem; color: var(--muted); }
+.footer-tags { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+.footer-tags span { font-size: 0.75rem; color: rgba(45,189,143,0.5); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes bob {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(6px); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .ba-grid, .phases-grid, .ar-section, .ethics-grid { grid-template-columns: 1fr; }
+  .ar-section { gap: 2.5rem; }
+  .stat-row { gap: 2rem; }
+  footer { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Acousti<span>Weave</span></div>
+  <ul class="nav-links">
+    <li><a href="#campaign">Campaign</a></li>
+    <li><a href="#ar">AR Experience</a></li>
+    <li><a href="#ethics">Our Pledge</a></li>
+    <li><a href="#waitlist">Join Waitlist</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">Pre-order Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-tag">CA4 Post-Advertising Campaign</div>
+  <h1>Before &amp; After<br><em>the Quiet</em></h1>
+  <p class="hero-sub">AcoustiWeave transforms noisy urban spaces into acoustically balanced sanctuaries — built from recycled textile waste.</p>
+  <div class="hero-actions">
+    <a href="#campaign" class="btn-primary">Explore the Campaign</a>
+    <a href="#ar" class="btn-outline">Try AR Visualiser →</a>
+  </div>
+  <div class="hero-hashtags">
+    <span class="hashtag">#HearTheSilence</span>
+    <span class="hashtag">#WasteLessHearMore</span>
+    <span class="hashtag">#AcoustiWeave</span>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- PROBLEM STRIP -->
+<section class="problem-strip">
+  <h2>Urban noise isn't just annoying. It's costing you.</h2>
+  <p>85% of urban spaces have poor acoustic quality. Noise pollution reduces workplace productivity by up to 66% and is linked to hypertension, stress, and poor sleep — all preventable.</p>
+  <div class="stat-row">
+    <div class="stat">
+      <span class="stat-num">85%</span>
+      <span class="stat-label">Urban spaces with poor acoustics</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">66%</span>
+      <span class="stat-label">Productivity lost to noise</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">NRC 0.85+</span>
+      <span class="stat-label">Sound absorption rating</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">₹400</span>
+      <span class="stat-label">Per sq. ft — mid-market price</span>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="ba-section" id="campaign">
+  <div class="reveal">
+    <p class="section-label">The Campaign Concept</p>
+    <h2 class="section-title">The same room.<br>Two completely different lives.</h2>
+    <p class="section-sub">Our "Before & After the Quiet" campaign shows real people, real spaces, real transformations — not stock footage. Because the proof is in the silence.</p>
+  </div>
+  <div class="ba-grid reveal">
+    <div class="ba-card before">
+      <span class="ba-icon">🔊</span>
+      <span class="ba-label">Before AcoustiWeave</span>
+      <h3>Echo. Distraction. Stress.</h3>
+      <p>A home office that bounces every sound. A recording setup that picks up everything. A study room that never lets you focus. You've learned to live with the noise — but you don't have to.</p>
+    </div>
+    <div class="ba-card after">
+      <span class="ba-icon">🤫</span>
+      <span class="ba-label">After AcoustiWeave</span>
+      <h3>Calm. Clarity. Control.</h3>
+      <p>The same room. The same size. But now the sound stays where it should. Your voice carries clean. Your recordings come out crisp. Your thoughts don't compete with the world outside.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPAIGN PHASES -->
+<section class="phases-section">
+  <div class="phases-inner">
+    <div class="phases-header reveal">
+      <p class="section-label">Post-Launch Campaign Structure</p>
+      <h2 class="section-title">Three phases.<br>One sustained story.</h2>
+    </div>
+    <div class="phases-grid reveal">
+      <div class="phase-card">
+        <span class="phase-num">01</span>
+        <div class="phase-title">Testimonial UGC</div>
+        <span class="phase-channel">Instagram Reels + Stories</span>
+        <ul class="phase-list">
+          <li>Real customers film BEFORE → AFTER installation</li>
+          <li>Timelapse + reaction video format</li>
+          <li>"My home studio changed" testimonial series</li>
+          <li>₹500 voucher for best submitted UGC video</li>
+        </ul>
+      </div>
+      <div class="phase-card">
+        <span class="phase-num">02</span>
+        <div class="phase-title">AR Filter Launch</div>
+        <span class="phase-channel">Instagram + Snapchat AR</span>
+        <ul class="phase-list">
+          <li>Branded AR: try AcoustiWeave on your actual wall</li>
+          <li>Share your wall design to enter giveaway</li>
+          <li>20 micro-influencers seeded with free panels + AR link</li>
+          <li>Direct product link in every AR experience</li>
+        </ul>
+      </div>
+      <div class="phase-card">
+        <span class="phase-num">03</span>
+        <div class="phase-title">Retargeting & Social Proof</div>
+        <span class="phase-channel">Meta Ads + Email Marketing</span>
+        <ul class="phase-list">
+          <li>Retarget website visitors with best UGC video ads</li>
+          <li>Email: "See what others did with their space"</li>
+          <li>Google Review prompts to all post-purchase buyers</li>
+          <li>Seasonal angle: "Quiet your space this monsoon"</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AR SECTION -->
+<section style="padding: 0 3rem 0; max-width: 1100px; margin: 0 auto;">
+  <div class="ar-section" id="ar">
+    <div class="reveal">
+      <p class="section-label">Emerging Technology Integration</p>
+      <h2 class="section-title">See it in your room<br>before you buy it.</h2>
+      <p class="section-sub">Our WebAR room visualiser lets you place AcoustiWeave panels on your actual walls — in real-time, using only your phone camera. No app download required.</p>
+      <div class="ar-steps">
+        <div class="ar-step">
+          <div class="step-num">1</div>
+          <div class="step-text"><strong>Scan the QR code</strong> from our Instagram ad or product page</div>
+        </div>
+        <div class="ar-step">
+          <div class="step-num">2</div>
+          <div class="step-text"><strong>Wall detection activates</strong> in approximately 2 seconds</div>
+        </div>
+        <div class="ar-step">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>Choose your colour and size</strong> from 30+ options, live on your wall</div>
+        </div>
+        <div class="ar-step">
+          <div class="step-num">4</div>
+          <div class="step-text"><strong>One tap to add to cart</strong> with your selected configuration</div>
+        </div>
+      </div>
+    </div>
+    <div class="ar-visual reveal">
+      <span class="ar-phone-icon">📱</span>
+      <h3>WebAR Technology</h3>
+      <p>Powered by 8th Wall or Zappar — runs directly in your mobile browser, linked from Instagram ads. No app, no friction, no guesswork.</p>
+      <div class="ar-tag">Coming with Product Launch</div>
+    </div>
+  </div>
+</section>
+
+<!-- ETHICS -->
+<section class="ethics-section" id="ethics">
+  <div class="ethics-inner">
+    <div class="reveal">
+      <p class="section-label" style="color: var(--teal);">Our Pledge</p>
+      <h2 class="section-title" style="color: var(--ink);">We market responsibly.<br>No exceptions.</h2>
+    </div>
+    <div class="ethics-grid reveal">
+      <div class="ethics-card">
+        <h4>No greenwashing</h4>
+        <p>Every eco-claim we make is backed by third-party NRC certification and transparent sourcing data. We avoid absolute terms like "carbon neutral" without verified proof.</p>
+      </div>
+      <div class="ethics-card">
+        <h4>Full influencer transparency</h4>
+        <p>All sponsored content is tagged #Ad or #Sponsored. We brief every ambassador on ASCI disclosure guidelines before they post — no exceptions.</p>
+      </div>
+      <div class="ethics-card">
+        <h4>Honest pricing messaging</h4>
+        <p>We don't overstate affordability. ₹400/sq ft is mid-premium. We message it as an investment in quality — not a budget buy — and target audiences accordingly.</p>
+      </div>
+      <div class="ethics-card">
+        <h4>Data privacy (DPDP Act 2023)</h4>
+        <p>AR camera access requires explicit consent. Email opt-in is clear and voluntary. No third-party data sharing. Fully compliant with India's Digital Personal Data Protection Act.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST / CTA -->
+<section class="cta-section" id="waitlist">
+  <p class="section-label">Join the Movement</p>
+  <h2 class="section-title">Your space deserves silence.</h2>
+  <p class="section-sub">Be among the first 1,000 customers and get 20% off at launch. Built from waste. Built for living.</p>
+  <form class="email-form" onsubmit="handleSignup(event)">
+    <input type="email" id="email-input" placeholder="your@email.com" required>
+    <button type="submit">Join Waitlist</button>
+  </form>
+  <p class="form-note" id="form-msg">No spam. Unsubscribe anytime. Launch offer for first 1,000 sign-ups only.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Acousti<span>Weave</span></div>
+  <p class="footer-note">CA4 — Consumer Marketing  ·  Post-Promotional Strategy Enhancement  ·  Linked with CA1 & CA2</p>
+  <div class="footer-tags">
+    <span>#HearTheSilence</span>
+    <span>#WasteLessHearMore</span>
+    <span>#AcoustiWeave</span>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Waitlist form
+function handleSignup(e) {
+  e.preventDefault();
+  const email = document.getElementById('email-input').value;
+  const msg = document.getElementById('form-msg');
+  document.getElementById('email-input').value = '';
+  msg.textContent = '✓ You\'re on the list! We\'ll reach out before launch with your exclusive 20% discount.';
+  msg.style.color = '#2dbd8f';
+  msg.style.fontSize = '0.85rem';
+}
+</script>
+</body>
+</html>
